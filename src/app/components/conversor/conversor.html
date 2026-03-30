@@ -1,0 +1,28 @@
+<div class="card shadow-sm">
+  <div class="card-header bg-primary text-white">
+    <h4 class="mb-0">Conversor de Temperatura</h4>
+  </div>
+  <div class="card-body">
+    <div class="mb-3">
+      <label class="form-label">Temperatura em Celsius (°C)</label>
+      <input type="number" class="form-control" [(ngModel)]="celsius">
+    </div>
+    
+    <button class="btn btn-success" (click)="converter()">Converter</button>
+
+    <div class="row mt-4" *ngIf="fahrenheit !== null && kelvin !== null">
+      <div class="col-md-6 mb-3">
+        <div class="alert alert-warning text-center">
+          <h6 class="mb-1">Fahrenheit (°F)</h6>
+          <h4 class="mb-0"><strong>{{ fahrenheit | number:'1.2-2' }}</strong></h4>
+        </div>
+      </div>
+      <div class="col-md-6 mb-3">
+        <div class="alert alert-info text-center">
+          <h6 class="mb-1">Kelvin (K)</h6>
+          <h4 class="mb-0"><strong>{{ kelvin | number:'1.2-2' }}</strong></h4>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

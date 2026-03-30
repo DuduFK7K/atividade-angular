@@ -1,0 +1,31 @@
+<div class="card shadow-sm">
+  <div class="card-header bg-primary text-white">
+    <h4 class="mb-0">Calcular Média</h4>
+  </div>
+  <div class="card-body">
+    <div class="row">
+      <div class="col-md-6 mb-3">
+        <label class="form-label">AC1 (15%)</label>
+        <input type="number" class="form-control" [(ngModel)]="ac1">
+      </div>
+      <div class="col-md-6 mb-3">
+        <label class="form-label">AC2 (30%)</label>
+        <input type="number" class="form-control" [(ngModel)]="ac2">
+      </div>
+      <div class="col-md-6 mb-3">
+        <label class="form-label">AG (10%)</label>
+        <input type="number" class="form-control" [(ngModel)]="ag">
+      </div>
+      <div class="col-md-6 mb-3">
+        <label class="form-label">AF (45%)</label>
+        <input type="number" class="form-control" [(ngModel)]="af">
+      </div>
+    </div>
+    <button class="btn btn-success" (click)="calcular()">Calcular</button>
+    
+    <div class="alert mt-4" [ngClass]="{'alert-success': mediaFinal !== null && mediaFinal >= 5, 'alert-danger': mediaFinal !== null && mediaFinal < 5}" *ngIf="mediaFinal !== null">
+      <h5 class="mb-1">Média Final: <strong>{{ mediaFinal | number:'1.2-2' }}</strong></h5>
+      <h5 class="mb-0">Status: <strong>{{ resultado }}</strong></h5>
+    </div>
+  </div>
+</div>
